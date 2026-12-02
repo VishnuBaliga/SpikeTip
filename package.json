@@ -4,6 +4,11 @@
   "description": "Simple tooltips made of pure CSS",
   "main": "spiketip.min.css",
   "style": "spiketip.min.css",
+  "files": [
+    "spiketip.css",
+    "spiketip.min.css",
+    "src/spiketip.scss"
+  ],
   "homepage": "https://spiketip.netlify.app",
   "scripts": {
     "build-all": "npm run build-sass",
