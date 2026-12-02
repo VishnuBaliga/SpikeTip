@@ -1,9 +1,10 @@
 {
   "name": "spiketip-tooltip",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Simple tooltips made of pure CSS",
-  "main": "index.js",
-  "homepage": "https://spiketip.com",
+  "main": "spiketip.min.css",
+  "style": "spiketip.min.css",
+  "homepage": "https://spiketip.netlify.app",
   "scripts": {
     "build-all": "npm run build-sass",
     "build-sass": "node-sass src/spiketip.scss ./spiketip.css && node-sass src/spiketip.scss ./spiketip.min.css --output-style compressed",
