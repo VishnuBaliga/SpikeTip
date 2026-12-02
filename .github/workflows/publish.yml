@@ -19,7 +19,14 @@ jobs:
         with:
           node-version: '24'
 
-      # Trusted publishing needs npm >= 11.5.1
-      - run: npm install -g npm@latest
+      - name: Diagnostics
+        run: |
+          echo "npm version: $(npm --version)"
+          echo "ACTIONS_ID_TOKEN_REQUEST_URL present: ${ACTIONS_ID_TOKEN_REQUEST_URL:+yes}${ACTIONS_ID_TOKEN_REQUEST_URL:-NO}"
+          echo "ACTIONS_ID_TOKEN_REQUEST_TOKEN present: ${ACTIONS_ID_TOKEN_REQUEST_TOKEN:+yes}${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-NO}"
+          echo "repo: $GITHUB_REPOSITORY   ref: $GITHUB_REF   workflow ref: $GITHUB_WORKFLOW_REF"
+          echo "--- npmrc files ---"
+          echo "userconfig: ${NPM_CONFIG_USERCONFIG:-<unset>}"
+          cat ~/.npmrc 2>/dev/null | sed -E 's/(_authToken|_auth)=.*/\1=<redacted>/' || echo "no ~/.npmrc"
 
       - run: npm publish
